@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zameen DHA Plots Scraper</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🏗️ Zameen DHA Plots — Scraper &amp; Browser</h1>
+    <span id="db-count" class="db-count">— plots in DB</span>
+  </header>
+
+  <main>
+    <!-- ============ PARAMS PANEL ============ -->
+    <section class="panel">
+      <h2>Scrape parameters <small>(all optional — hover a box for details)</small></h2>
+      <div class="params">
+
+        <div class="field" data-tip="Pages to scrape. 0 = all 409 (full DHA Defence crawl).">
+          <label>Max pages <span class="info">i</span></label>
+          <input id="max_pages" type="number" min="0" step="1" value="5"
+                 title="Pages to scrape. 0 = all 409 (full DHA Defence crawl).">
+          <span class="tip">Pages to scrape. <b>0 = all 409</b> (full DHA Defence crawl).</span>
+        </div>
+
+        <div class="field" data-tip="Seconds between page requests (politeness).">
+          <label>Delay (s) <span class="info">i</span></label>
+          <input id="delay" type="number" min="0" step="0.5" value="3.0"
+                 title="Seconds between page requests (politeness).">
+          <span class="tip">Seconds between page requests <b>(politeness)</b>.</span>
+        </div>
+
+        <div class="field" data-tip="Any zameen area, e.g. Lahore_DHA_Defence_DHA_Phase_8-1451">
+          <label>Location slug <span class="info">i</span></label>
+          <input id="location_slug" type="text" value="Lahore_DHA_Defence-9"
+                 title="Any zameen area, e.g. Lahore_DHA_Defence_DHA_Phase_8-1451">
+          <span class="tip">Any zameen area, e.g. <code>Lahore_DHA_Defence_DHA_Phase_8-1451</code></span>
+        </div>
+
+        <div class="field" data-tip="Plots, Houses_Property, Commercial, …">
+          <label>Category <span class="info">i</span></label>
+          <input id="category" type="text" value="Plots" list="cats"
+                 title="Plots, Houses_Property, Commercial, …">
+          <datalist id="cats">
+            <option value="Plots"><option value="Houses_Property">
+            <option value="Commercial"><option value="Plots_Property">
+          </datalist>
+          <span class="tip">Property type: <code>Plots</code>, <code>Houses_Property</code>, <code>Commercial</code>, …</span>
+        </div>
+
+        <div class="field" data-tip="Where CSV/JSON are written.">
+          <label>Output dir <span class="info">i</span></label>
+          <input id="out_dir" type="text" value="data"
+                 title="Where CSV/JSON are written.">
+          <span class="tip">Folder where the CSV/JSON are written.</span>
+        </div>
+
+        <div class="field run-field">
+          <button id="run-btn">▶ Run scraper</button>
+        </div>
+      </div>
+
+      <div id="status" class="status hidden">
+        <div class="spinner" id="spinner"></div>
+        <span id="status-msg"></span>
+      </div>
+    </section>
+
+    <!-- ============ PLOTS PANEL ============ -->
+    <section class="panel">
+      <div class="plots-bar">
+        <h2>Plots <span id="plots-total" class="muted"></span></h2>
+        <div class="controls">
+          <input id="search" type="search" placeholder="Search phase / society / agency…">
+          <select id="sort">
+            <option value="price_desc">Price ↓ high→low</option>
+            <option value="price_asc">Price ↑ low→high</option>
+            <option value="area_desc">Largest area</option>
+            <option value="newest">Newest</option>
+          </select>
+          <select id="limit">
+            <option value="30">30</option>
+            <option value="60" selected>60</option>
+            <option value="120">120</option>
+            <option value="300">300</option>
+          </select>
+        </div>
+      </div>
+      <div id="plots" class="grid"></div>
+      <div id="empty" class="empty hidden">No plots yet — set your parameters and click <b>Run scraper</b>.</div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
